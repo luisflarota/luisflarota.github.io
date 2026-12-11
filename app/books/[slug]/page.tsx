@@ -8,13 +8,13 @@ export function generateStaticParams() {
   return allSlugs("books")
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const entry = getEntry("books", params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const entry = getEntry("books", (await params).slug)
   return { title: entry?.title ?? "Books" }
 }
 
-export default function BookPage({ params }: { params: { slug: string } }) {
-  const entry = getEntry("books", params.slug)
+export default async function BookPage({ params }: { params: Promise<{ slug: string }> }) {
+  const entry = getEntry("books", (await params).slug)
   if (!entry) notFound()
   return <Article entry={entry} backHref="/books" backLabel="books" />
 }
