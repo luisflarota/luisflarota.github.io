@@ -4,23 +4,20 @@ import { listEntries, type Entry } from "@/lib/content"
 
 function Teasers({
   title,
-  caption,
   items,
   variant,
 }: {
   title: string
-  caption?: string
   items: Entry[]
   variant?: "post" | "book"
 }) {
   return (
     <section id={title} className="scroll-mt-10">
-      <h2 className="mb-2 text-lg font-bold text-neutral-900">{title}</h2>
-      {caption ? <p className="text-sm text-neutral-500">{caption}</p> : null}
+      <h2 className="mb-5 text-lg font-bold text-neutral-900">{title}</h2>
       {items.length === 0 ? (
-        <p className="mt-5 text-sm text-neutral-400">coming soon.</p>
+        <p className="text-sm text-neutral-400">coming soon.</p>
       ) : (
-        <ol className="mt-5 space-y-5">
+        <ol className="space-y-5">
           {items.map((e, i) => (
             <li key={e.slug}>
               <Row href={e.hasPage ? `/${e.collection}/${e.slug}` : undefined}>
@@ -116,12 +113,7 @@ export default function Home() {
       </section>
 
       <Teasers title="projects" items={projects} />
-      <Teasers
-        title="books"
-        caption="(year) is when it came out, the right is when i read it."
-        items={books}
-        variant="book"
-      />
+      <Teasers title="books" items={books} variant="book" />
     </div>
   )
 }
