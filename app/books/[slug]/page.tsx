@@ -16,5 +16,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BookPage({ params }: { params: Promise<{ slug: string }> }) {
   const entry = getEntry("books", (await params).slug)
   if (!entry) notFound()
-  return <Article entry={entry} backHref="/books" backLabel="books" />
+  return <Article entry={entry} backHref="/#books" backLabel="books" />
 }

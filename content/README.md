@@ -2,13 +2,13 @@
 
 Everything on the site (projects + books) is generated from Markdown/MDX files
 in this `content/` folder. To add something, **drop a new file in the right
-subfolder and commit** — the list page, the detail page, the URL, and the home
-page all update automatically. No code changes needed.
+subfolder and commit** — the home page list, the detail page, and its URL all
+update automatically. No code changes needed.
 
 ```
 content/
-  projects/   -> /projects   (right now: just Pseudoflow + the thesis)
-  books/      -> /books
+  projects/   -> home page "projects" list, /projects/<slug>
+  books/      -> home page "books" list,    /books/<slug>
 ```
 
 ## File naming
@@ -42,6 +42,26 @@ Your full write-up goes here. Plain Markdown:
 That gives you exactly the list layout you wanted:
 **Book Title (1999)** · 2026 · *your one-liner* → click → full write-up.
 
+### No write-up yet
+
+Leave the body empty and the row shows without a link (no page is built).
+The file name can drop the date prefix, and `date` can be just the year you
+read it. Wrap the one-liner in quotes when it starts with `[`.
+
+```mdx
+---
+title: "Scarcity"
+author: "Sendhil Mullainathan & Eldar Shafir"
+bookYear: 2013
+date: 2026
+---
+```
+
+### Currently reading
+
+Use `status: reading` instead of `date`. It is pinned to the top and shows
+"reading" on the right. Swap it for a `date` when you finish.
+
 ## Add a project
 
 Create `content/projects/YYYY-MM-DD-<slug>.mdx`:
@@ -50,7 +70,7 @@ Create `content/projects/YYYY-MM-DD-<slug>.mdx`:
 ---
 title: "Project Name"
 date: 2024-05-01
-tags: ["Mining / OR", "ML"]   # optional — these become the filter tabs
+tags: ["Mining / OR", "ML"]   # optional — not shown on the site right now
 description: "One sentence shown under the title in the list."
 ---
 
