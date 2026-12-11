@@ -1,70 +1,79 @@
-import Link from "next/link"
 import Image from "next/image"
+import Link from "next/link"
 import { listEntries, type Entry } from "@/lib/content"
 
 function Teasers({
   title,
-  href,
+  caption,
   items,
   variant,
 }: {
   title: string
-  href: string
+  caption?: string
   items: Entry[]
   variant?: "post" | "book"
 }) {
   return (
-    <section>
-      <div className="mb-5 flex items-baseline justify-between">
-        <h2 className="text-lg font-bold text-neutral-900">{title}</h2>
-        <Link
-          href={href}
-          className="text-sm text-neutral-400 no-underline transition-colors hover:text-accent-dark"
-        >
-          all {title} →
-        </Link>
-      </div>
+    <section id={title} className="scroll-mt-10">
+      <h2 className="mb-2 text-lg font-bold text-neutral-900">{title}</h2>
+      {caption ? <p className="text-sm text-neutral-500">{caption}</p> : null}
       {items.length === 0 ? (
-        <p className="text-sm text-neutral-400">coming soon.</p>
+        <p className="mt-5 text-sm text-neutral-400">coming soon.</p>
       ) : (
-        <ul className="space-y-5">
-          {items.map((e) => (
+        <ol className="mt-5 space-y-5">
+          {items.map((e, i) => (
             <li key={e.slug}>
-              <Link
-                href={`/${e.collection}/${e.slug}`}
-                className="group block no-underline"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="min-w-0 font-medium text-neutral-900 transition-colors group-hover:text-accent-dark">
-                    {e.title}
-                    {variant === "book" && e.bookYear ? (
-                      <span className="font-normal text-neutral-400">
-                        {" "}
-                        ({e.bookYear})
+              <Row href={e.hasPage ? `/${e.collection}/${e.slug}` : undefined}>
+                <div className="flex items-baseline gap-3">
+                  <span className="w-5 shrink-0 text-xs tabular-nums text-neutral-400">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span
+                        className={`min-w-0 ${e.hasPage ? "font-medium" : "font-normal"} text-neutral-900 transition-colors group-hover:text-accent-dark`}
+                      >
+                        {e.title}
+                        {variant === "book" && e.bookYear ? (
+                          <span className="font-normal text-neutral-400">
+                            {" "}
+                            ({e.bookYear})
+                          </span>
+                        ) : null}
                       </span>
+                      <span className="shrink-0 text-sm text-neutral-400">
+                        {e.reading ? "reading" : e.year}
+                      </span>
+                    </div>
+                    {e.description ? (
+                      <p className="mt-1 text-sm text-neutral-500">
+                        {e.description}
+                      </p>
                     ) : null}
-                  </span>
-                  <span className="shrink-0 text-sm text-neutral-400">
-                    {e.year}
-                  </span>
+                  </div>
                 </div>
-                {e.description ? (
-                  <p className="mt-1 text-sm text-neutral-500">
-                    {e.description}
-                  </p>
-                ) : null}
-              </Link>
+              </Row>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
     </section>
   )
 }
 
+function Row({ href, children }: { href?: string; children: React.ReactNode }) {
+  return href ? (
+    <Link href={href} className="group block no-underline">
+      {children}
+    </Link>
+  ) : (
+    <div className="opacity-90">{children}</div>
+  )
+}
+
 export default function Home() {
   const projects = listEntries("projects")
-  const books = listEntries("books").slice(0, 5)
+  const books = listEntries("books")
 
   return (
     <div className="space-y-16">
@@ -106,8 +115,13 @@ export default function Home() {
         </p>
       </section>
 
-      <Teasers title="projects" href="/projects" items={projects} />
-      <Teasers title="books" href="/books" items={books} variant="book" />
+      <Teasers title="projects" items={projects} />
+      <Teasers
+        title="books"
+        caption="(year) is when it came out, the right is when i read it."
+        items={books}
+        variant="book"
+      />
     </div>
   )
 }
